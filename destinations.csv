@@ -1,0 +1,27 @@
+name,state,tags,cost_per_day,best_months
+Manali,Himachal Pradesh,mountains snow adventure trekking,2500,3 4 5 6 10 12
+Leh,Ladakh,mountains adventure biking monastery lake,3500,6 7 8 9
+Rishikesh,Uttarakhand,river rafting yoga adventure spiritual,1800,2 3 4 10 11
+Shimla,Himachal Pradesh,mountains snow family colonial,2800,3 4 5 6 12
+Darjeeling,West Bengal,mountains tea nature peaceful train,2200,3 4 5 10 11
+Gangtok,Sikkim,mountains monastery nature lake,2500,3 4 5 10 11
+Shillong,Meghalaya,nature waterfall hills music peaceful,2400,3 4 5 10 11
+Goa,Goa,beach nightlife party seafood water sports,3500,11 12 1 2
+Gokarna,Karnataka,beach peaceful trekking spiritual,1800,10 11 12 1 2
+Puri,Odisha,beach temple spiritual seafood,1600,10 11 12 1 2
+Havelock,Andaman,beach island scuba water sports honeymoon,5000,11 12 1 2 3 4
+Kochi,Kerala,backwater history culture seafood,2600,10 11 12 1 2
+Alleppey,Kerala,backwater houseboat nature honeymoon peaceful,4000,9 10 11 12 1 2
+Munnar,Kerala,hills tea nature honeymoon peaceful,2500,9 10 11 12 1 2 3
+Coorg,Karnataka,hills coffee nature trekking peaceful,2800,10 11 12 1 2 3
+Hampi,Karnataka,history heritage temple ruins backpacking,1500,10 11 12 1 2
+Jaipur,Rajasthan,history heritage fort culture shopping food,2400,10 11 12 1 2 3
+Udaipur,Rajasthan,lake heritage palace honeymoon culture,3000,9 10 11 12 1 2 3
+Jaisalmer,Rajasthan,desert fort camping culture,2300,10 11 12 1 2
+Agra,Uttar Pradesh,history heritage monument family,2000,10 11 12 1 2 3
+Varanasi,Uttar Pradesh,spiritual temple river culture food,1500,10 11 12 1 2 3
+Bodh Gaya,Bihar,spiritual monastery history peaceful,1400,10 11 12 1 2 3
+Rajgir,Bihar,history spiritual hills ruins family,1400,10 11 12 1 2 3
+Amritsar,Punjab,spiritual temple food history culture,1800,10 11 12 1 2 3
+Jim Corbett,Uttarakhand,wildlife safari forest family nature,3500,11 12 1 2 3 4 5
+Kaziranga,Assam,wildlife safari forest rhino nature,3000,11 12 1 2 3 4

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Explore India</title>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:auto;padding:16px;background:#f1f5f9;color:#0f172a}
+select,input,button,a.b{display:block;width:100%;box-sizing:border-box;padding:11px;margin:6px 0;font-size:16px}
+a.b{background:#0f766e;color:#fff;text-align:center;border-radius:8px;text-decoration:none}
+table{width:100%;background:#fff;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}</style></head><body>
+<a href="./">← Recommender</a><h1>Explore India</h1>
+<label>State or union territory<select id="s"></select></label>
+<div id="places"></div>
+<div id="detail" hidden><h2 id="name"></h2>
+<label>Budget<select id="t"><option value="0">Low</option><option value="1" selected>Medium</option><option value="2">High</option></select></label>
+<label>People<input id="p" type="number" value="2" min="1"></label>
+<label>Days<input id="d" type="number" value="3" min="1"></label>
+<div id="info"></div>
+<label>Chosen a hotel? Type its name<input id="h"></label><a class="b" id="near" target="_blank">Find food near my hotel</a></div>
+<script>
+const DATA = {"Andhra Pradesh": ["Pulihora, Gongura, Andhra meals", ["Tirupati", "Araku Valley", "Visakhapatnam", "Gandikota"]], "Arunachal Pradesh": ["Thukpa, Momos, Bamboo shoot dishes", ["Tawang", "Ziro Valley", "Bomdila", "Itanagar"]], "Assam": ["Assam thali, Masor tenga, Pitha", ["Kaziranga", "Majuli", "Kamakhya Temple", "Manas National Park"]], "Bihar": ["Litti chokha, Khaja, Sattu paratha", ["Bodh Gaya", "Nalanda", "Rajgir", "Vikramshila"]], "Chhattisgarh": ["Chila, Fara, Muthia", ["Chitrakote Falls", "Tirathgarh Falls", "Sirpur", "Mainpat"]], "Goa": ["Fish curry rice, Bebinca, Xacuti", ["Calangute Beach", "Old Goa", "Dudhsagar Falls", "Palolem"]], "Gujarat": ["Dhokla, Thepla, Gujarati thali", ["Statue of Unity", "Rann of Kutch", "Gir National Park", "Dwarka"]], "Haryana": ["Bajra roti, Kadhi, Churma", ["Kurukshetra", "Sultanpur National Park", "Morni Hills", "Surajkund"]], "Himachal Pradesh": ["Dham, Siddu, Chha gosht", ["Manali", "Shimla", "Dharamshala", "Spiti"]], "Jharkhand": ["Dhuska, Rugra curry, Thekua", ["Baidyanath Temple Deoghar", "Netarhat", "Hundru Falls", "Betla National Park", "Dassam Falls", "Parasnath Hill"]], "Karnataka": ["Bisi bele bath, Mysore pak, Neer dosa", ["Hampi", "Mysuru", "Coorg", "Gokarna"]], "Kerala": ["Appam with stew, Sadya, Puttu", ["Munnar", "Alleppey", "Kochi", "Wayanad"]], "Madhya Pradesh": ["Poha jalebi, Dal bafla, Bhutte ka kees", ["Khajuraho", "Sanchi", "Ujjain", "Kanha National Park"]], "Maharashtra": ["Vada pav, Misal pav, Puran poli", ["Pune", "Mumbai", "Lonavala", "Ajanta Caves"]], "Manipur": ["Eromba, Chamthong, Black rice kheer", ["Loktak Lake", "Imphal", "Ukhrul", "Moirang"]], "Meghalaya": ["Jadoh, Tungrymbai, Pumaloi", ["Shillong", "Cherrapunji", "Dawki", "Mawlynnong"]], "Mizoram": ["Bai, Vawksa rep, Chhum han", ["Aizawl", "Vantawng Falls", "Reiek", "Champhai"]], "Nagaland": ["Smoked pork, Galho, Axone dishes", ["Kohima", "Dzukou Valley", "Mokokchung", "Khonoma"]], "Odisha": ["Dalma, Chhena poda, Pakhala", ["Puri", "Konark", "Bhubaneswar", "Chilika Lake"]], "Punjab": ["Amritsari kulcha, Sarson saag, Lassi", ["Golden Temple Amritsar", "Wagah Border", "Anandpur Sahib", "Patiala"]], "Rajasthan": ["Dal baati churma, Laal maas, Ghevar", ["Jaipur", "Udaipur", "Jaisalmer", "Jodhpur"]], "Sikkim": ["Momos, Phagshapa, Gundruk", ["Gangtok", "Pelling", "Lachung", "Tsomgo Lake"]], "Tamil Nadu": ["Dosa, Chettinad curry, Pongal", ["Madurai", "Ooty", "Mahabalipuram", "Kanyakumari"]], "Telangana": ["Hyderabadi biryani, Haleem, Sarva pindi", ["Charminar Hyderabad", "Golconda Fort", "Warangal", "Ramappa Temple"]], "Tripura": ["Mui borok, Chakhwi, Wahan mosdeng", ["Ujjayanta Palace Agartala", "Neermahal", "Unakoti", "Jampui Hills"]], "Uttar Pradesh": ["Tunday kebab, Petha, Bedai", ["Agra", "Varanasi", "Ayodhya", "Lucknow"]], "Uttarakhand": ["Aloo ke gutke, Kafuli, Bal mithai", ["Rishikesh", "Nainital", "Mussoorie", "Valley of Flowers"]], "West Bengal": ["Macher jhol, Rosogolla, Mishti doi", ["Kolkata", "Darjeeling", "Sundarbans", "Digha"]], "Andaman and Nicobar": ["Fish curry, Coconut prawn curry, Seafood grill", ["Havelock Island", "Neil Island", "Cellular Jail", "Baratang"]], "Chandigarh": ["Chole bhature, Butter chicken, Lassi", ["Rock Garden", "Sukhna Lake", "Rose Garden", "Capitol Complex"]], "Dadra, Nagar Haveli, Daman and Diu": ["Seafood, Ubadiyu, Khichdi", ["Diu Fort", "Nagoa Beach", "Devka Beach", "Silvassa"]], "Delhi": ["Chole bhature, Parathas, Chaat", ["Red Fort", "Qutub Minar", "India Gate", "Humayun's Tomb"]], "Jammu and Kashmir": ["Rogan josh, Yakhni, Kahwa", ["Srinagar", "Gulmarg", "Pahalgam", "Vaishno Devi"]], "Ladakh": ["Thukpa, Skyu, Butter tea", ["Leh", "Pangong Lake", "Nubra Valley", "Zanskar"]], "Lakshadweep": ["Tuna curry, Coconut rice, Octopus fry", ["Agatti Island", "Bangaram", "Kavaratti", "Minicoy"]], "Puducherry": ["Creole prawn curry, French bakes, Dosa", ["Promenade Beach", "Auroville", "Paradise Beach", "French Quarter"]]};
+const $ = id => document.getElementById(id);
+const TIERS = [{name:'budget', stay:900, food:400, taxi:600, entry:100},
+  {name:'mid-range', stay:2500, food:800, taxi:1800, entry:200},
+  {name:'luxury', stay:6000, food:1800, taxi:3500, entry:400}];
+const REMOTE = ['Ladakh','Lakshadweep','Andaman and Nicobar','Sikkim','Arunachal Pradesh'];
+const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
+let place = '';
+
+function detail() {
+  if (!place) return;
+  const state = $('s').value, t = TIERS[$('t').value], x = REMOTE.includes(state) ? 1.3 : 1;
+  const people = Math.max(1, +$('p').value || 1), days = Math.max(1, +$('d').value || 1);
+  const cabs = Math.ceil(people / 4);
+  const rows = [['Hotel (2 per room)', t.stay * Math.ceil(people / 2) * Math.max(1, days - 1) * x],
+    ['Food', t.food * people * days * x], ['Local taxi', t.taxi * cabs * days * x], ['Entry tickets', t.entry * people * days]];
+  const total = rows.reduce((s, r) => s + r[1], 0);
+  const where = place + ', ' + state;
+  $('name').textContent = where;
+  $('info').innerHTML = '<table>' + rows.map(r => `<tr><td>${r[0]}</td><td>${rs(r[1])}</td></tr>`).join('')
+    + `<tr><td><b>Total (rough)</b></td><td><b>${rs(total)}</b></td></tr></table>
+    <p><small>Estimates only. Travel from your city is not included.</small></p>
+    <p><b>Famous food of ${state}:</b> ${DATA[state][0]}</p>
+    <a class="b" target="_blank" href="${maps(t.name + ' hotels near ' + where)}">Find ${t.name} hotels</a>
+    <a class="b" target="_blank" href="${maps(t.name + ' restaurants near ' + where)}">Find restaurants nearby</a>
+    <a class="b" target="_blank" href="${maps('taxi service near ' + where)}">Find taxis</a>`;
+  near();
+}
+
+function near() {
+  const hotel = $('h').value.trim() || place;
+  $('near').href = maps('restaurants near ' + hotel + ', ' + place + ', ' + $('s').value);
+}
+
+function list() {
+  place = ''; $('detail').hidden = true; $('places').innerHTML = '';
+  DATA[$('s').value][1].forEach(n => {
+    const b = document.createElement('button');
+    b.textContent = n;
+    b.onclick = () => { place = n; $('h').value = ''; $('detail').hidden = false; detail(); $('name').scrollIntoView(); };
+    $('places').appendChild(b);
+  });
+}
+
+Object.keys(DATA).sort().forEach(s => $('s').add(new Option(s, s)));
+$('s').value = 'Jharkhand';
+$('s').onchange = list;
+['t','p','d'].forEach(id => $(id).oninput = detail);
+$('h').oninput = near;
+list();
+</script></body></html>

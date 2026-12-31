@@ -9,27 +9,35 @@ body{font-family:system-ui,sans-serif;margin:0;background:#f1f5f9;color:#0f172a}
 header{background:linear-gradient(120deg,#0f766e,#1d4ed8);color:#fff;padding:24px 16px}
 main{max-width:800px;margin:auto;padding:16px}
 label{display:block;margin:10px 0 4px}
-input,select{width:100%;box-sizing:border-box;padding:10px;font-size:16px}
+input,select,button{width:100%;box-sizing:border-box;padding:10px;font-size:16px}
 #list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
-.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0002}
+details{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0002;align-self:start}
+summary{cursor:pointer}a{display:block;margin:8px 0}
 </style></head><body>
-<header><h1>🧭 AI Destination</h1><div>Find your next trip in India.</div></header>
+<header><h1>🧭 AI Destination</h1><div>Tap a place to see where to stay and roam.</div><p><a style="color:#fff" href="explore.html">Explore all states →</a></p></header>
 <main>
-<label for="q">What do you enjoy?</label><input id="q" value="peaceful mountains and nature">
-<label for="b">Budget per person per day (₹)</label><input id="b" type="number" value="3000" step="100">
-<label for="m">Travel month</label><select id="m"></select>
+<label for="q">What do you enjoy? (leave empty to see all)</label><input id="q">
+<label for="s">State</label><select id="s"><option value="">All states</option></select>
+<label for="t">Trip type</label><select id="t"><option value="">Any type</option></select>
+<label for="m">Travel month</label><select id="m"><option value="">Any month</option></select>
+<label for="b">Maximum budget per person per day (₹)</label><input id="b" type="number" value="6000" step="100">
 <label for="d">Number of days</label><input id="d" type="number" value="3" min="1">
+<label for="o">Sort by</label><select id="o"><option value="match">Best match</option><option value="cheap">Lowest cost</option><option value="name">Name</option></select>
 <div id="list">Loading…</div>
-<p><small>Costs and seasons are sample estimates and exclude travel to the place.</small></p>
+<p><small>Costs and seasons are rough estimates. Check before booking.</small></p>
 </main>
 <script>
+const INFO = {"Manali": ["Old Manali, Mall Road", "Solang Valley, Hadimba Temple, Jogini Falls"], "Leh": ["Changspa, Leh Market", "Pangong Lake, Nubra Valley, Thiksey Monastery"], "Rishikesh": ["Tapovan, Laxman Jhula", "Ram Jhula, Triveni Ghat, Beatles Ashram"], "Shimla": ["Mall Road, Chotta Shimla", "The Ridge, Jakhoo Temple, Kufri"], "Darjeeling": ["Chowrasta, Gandhi Road", "Tiger Hill, Batasia Loop, tea gardens"], "Gangtok": ["MG Marg, Development Area", "Tsomgo Lake, Rumtek Monastery, Tashi View Point"], "Shillong": ["Police Bazar, Laitumkhrah", "Umiam Lake, Elephant Falls, Shillong Peak"], "Goa": ["Calangute, Anjuna, Palolem", "Baga Beach, Fort Aguada, Old Goa churches"], "Gokarna": ["Kudle Beach, town centre", "Om Beach, Half Moon Beach, Mahabaleshwar Temple"], "Puri": ["Sea Beach Road, near Jagannath Temple", "Jagannath Temple, Konark, Chilika Lake"], "Havelock": ["Govind Nagar, Vijay Nagar", "Radhanagar Beach, Elephant Beach, Kalapathar"], "Kochi": ["Fort Kochi, Ernakulam", "Chinese fishing nets, Mattancherry Palace, Jew Town"], "Alleppey": ["Punnamada, Alleppey Beach", "houseboat cruise, Marari Beach, Kuttanad"], "Munnar": ["Munnar town, Chithirapuram", "Eravikulam Park, tea museum, Mattupetty Dam"], "Coorg": ["Madikeri, Kushalnagar", "Abbey Falls, Raja's Seat, Dubare"], "Hampi": ["Hampi Bazaar, Hosapete", "Virupaksha Temple, Vittala Temple, Matanga Hill"], "Jaipur": ["MI Road, Bani Park", "Amber Fort, Hawa Mahal, City Palace"], "Udaipur": ["Lal Ghat, Hanuman Ghat", "City Palace, Lake Pichola, Sajjangarh"], "Jaisalmer": ["Fort area, Sam dunes", "Jaisalmer Fort, Patwon Ki Haveli, Sam dunes"], "Agra": ["Taj Ganj, Fatehabad Road", "Taj Mahal, Agra Fort, Fatehpur Sikri"], "Varanasi": ["Assi Ghat, Godowlia", "Kashi Vishwanath, Dashashwamedh Ghat, Sarnath"], "Bodh Gaya": ["Temple Road, Domuhan Road", "Mahabodhi Temple, Great Buddha Statue, Thai Monastery"], "Rajgir": ["Kund area, station road", "Vishwa Shanti Stupa, ropeway, Nalanda ruins"], "Amritsar": ["Golden Temple area, Ranjit Avenue", "Golden Temple, Jallianwala Bagh, Wagah Border"], "Jim Corbett": ["Ramnagar, Dhikuli", "jeep safari, Garjiya Temple, Corbett Falls"], "Kaziranga": ["Kohora, Bagori", "jeep safari, orchid park, tea estates"], "Pune": ["Shivajinagar, Koregaon Park, Deccan", "Shaniwar Wada, Aga Khan Palace, Sinhagad Fort"], "Mumbai": ["Colaba, Bandra, Andheri", "Gateway of India, Marine Drive, Elephanta Caves"], "Lonavala": ["Lonavala town, Khandala", "Bhushi Dam, Karla Caves, Tiger Point"], "Mahabaleshwar": ["Market area, Panchgani", "Arthur's Seat, Venna Lake, Pratapgad Fort"], "Mysuru": ["Sayyaji Rao Road, Gokulam", "Mysore Palace, Chamundi Hills, Brindavan Gardens"], "Ooty": ["Charring Cross, Coonoor", "Ooty Lake, Botanical Garden, toy train"], "Delhi": ["Paharganj, Karol Bagh, Connaught Place", "Red Fort, Qutub Minar, India Gate"], "Cherrapunji": ["Sohra town", "Nohkalikai Falls, Mawsmai Cave, root bridges"], "Valley of Flowers": ["Govindghat, Ghangaria", "flower valley trek, Hemkund Sahib"], "Spiti": ["Kaza", "Key Monastery, Chandratal, Hikkim"]};
 const $ = id => document.getElementById(id);
-['January','February','March','April','May','June','July','August','September','October','November','December']
-  .forEach((n, i) => $('m').add(new Option(n, i + 1)));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+MONTHS.forEach((n, i) => $('m').add(new Option(n, i + 1)));
+['beach','mountains','hills','history','spiritual','wildlife','waterfall','adventure','honeymoon','family','food']
+  .forEach(t => $('t').add(new Option(t, t)));
 const words = s => s.toLowerCase().match(/\b\w\w+\b/g) || [];
+const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 let places = [], idf = {};
 
-// TF-IDF with L2 normalisation (same formula as scikit-learn's default)
+// TF-IDF with L2 normalisation
 function vector(text) {
   const v = {};
   words(text).forEach(w => { if (w in idf) v[w] = (v[w] || 0) + idf[w]; });
@@ -38,21 +46,41 @@ function vector(text) {
   return v;
 }
 
-function show() {
-  const q = vector($('q').value), days = Math.max(1, +$('d').value || 1);
-  const top = places
-    .filter(p => p.cost <= +$('b').value && p.months.includes($('m').value))
-    .map(p => ({...p, score: Object.keys(q).reduce((s, w) => s + q[w] * (p.vec[w] || 0), 0)}))
-    .filter(p => p.score > 0)
-    .sort((a, b) => b.score - a.score).slice(0, 5);
-  $('list').innerHTML = top.map(p => `<div class="card"><h3>${p.name}</h3>${p.state}
-    <p>${p.tags}</p><b>₹${(p.cost * days).toLocaleString('en-IN')}</b> for ${days} days
-    <p>Similarity ${Math.round(p.score * 100)}%</p></div>`).join('')
-    || 'No match. Try other words, a higher budget or another month.';
+function card(p, days) {
+  const [stay, see] = INFO[p.name] || ['', ''];
+  return `<details><summary><b>${p.name}</b>, ${p.state}<br>₹${(p.cost * days).toLocaleString('en-IN')} for ${days} days
+    ${p.score ? ' · match ' + Math.round(p.score * 100) + '%' : ''}</summary>
+    <p><b>🏨 Areas to stay:</b> ${stay}</p><p><b>📸 Places to visit:</b> ${see}</p>
+    <p><b>📅 Best months:</b> ${p.months.map(m => MONTHS[m - 1].slice(0, 3)).join(', ')}</p>
+    <a target="_blank" href="${maps('hotels in ' + p.name)}">Find hotels on Google Maps</a>
+    <a target="_blank" href="${maps('tourist places in ' + p.name)}">See more places on Google Maps</a>
+    <button data-state="${p.state}">Show all places in ${p.state}</button></details>`;
 }
 
-fetch('destinations.csv').then(r => { if (!r.ok) throw 0; return r.text(); }).then(text => {
-  places = text.trim().split(/\r?\n/).slice(1).map(line => {
+function show() {
+  const text = $('q').value.trim(), q = vector(text), days = Math.max(1, +$('d').value || 1);
+  const found = places
+    .map(p => ({...p, score: Object.keys(q).reduce((s, w) => s + q[w] * (p.vec[w] || 0), 0)}))
+    .filter(p => p.cost <= +$('b').value
+      && (!$('m').value || p.months.includes($('m').value))
+      && (!$('s').value || p.state === $('s').value)
+      && (!$('t').value || words(p.tags).includes($('t').value))
+      && (!text || p.score > 0));
+  const by = $('o').value;
+  found.sort((a, b) => by === 'cheap' ? a.cost - b.cost
+    : by === 'name' || !text ? a.name.localeCompare(b.name) : b.score - a.score);
+  $('list').innerHTML = found.map(p => card(p, days)).join('') || 'No match. Try changing a filter.';
+}
+
+$('list').addEventListener('click', e => {
+  const state = e.target.dataset && e.target.dataset.state;
+  if (!state) return;
+  $('s').value = state; $('q').value = ''; $('t').value = ''; $('m').value = ''; $('b').value = 6000;
+  show(); $('s').scrollIntoView();
+});
+
+fetch('destinations.csv', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(csv => {
+  places = csv.trim().split(/\r?\n/).slice(1).map(line => {
     const [name, state, tags, cost, months] = line.split(',');
     return {name, state, tags, cost: +cost, months: months.trim().split(' ')};
   });
@@ -60,7 +88,8 @@ fetch('destinations.csv').then(r => { if (!r.ok) throw 0; return r.text(); }).th
   places.forEach(p => new Set(words(p.tags)).forEach(w => df[w] = (df[w] || 0) + 1));
   for (const w in df) idf[w] = Math.log((1 + places.length) / (1 + df[w])) + 1;
   places.forEach(p => p.vec = vector(p.tags));
-  ['q','b','m','d'].forEach(id => $(id).addEventListener('input', show));
+  [...new Set(places.map(p => p.state))].sort().forEach(s => $('s').add(new Option(s, s)));
+  ['q','s','t','m','b','d','o'].forEach(id => $(id).addEventListener('input', show));
   show();
 }).catch(() => $('list').textContent = 'Could not load destinations.csv.');
 
